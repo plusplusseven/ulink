@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7047eb" />
+    <title>ULink｜项目实践与成长</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/navigation.css" />
+    <link rel="stylesheet" href="styles/hero.css" />
+    <link rel="stylesheet" href="styles/project.css" />
+    <link rel="stylesheet" href="styles/feedback.css" />
+    <link rel="stylesheet" href="styles/recommendations.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- 导航组：只在此区域实现侧边导航 -->
+      <aside class="sidebar" id="sidebar" aria-label="主导航" data-placeholder="侧边导航区域"></aside>
+
+      <div class="app-content">
+        <!-- 导航组：只在此区域实现顶部栏 -->
+        <header class="topbar" id="topbar" data-placeholder="顶部栏区域"></header>
+
+        <main class="page-content" id="home">
+          <!-- 欢迎区由 feature/hero 负责人实现 -->
+          <section class="hero-slot" id="welcome" aria-label="欢迎区域" data-placeholder="欢迎区域"></section>
+
+          <div class="dashboard-grid" aria-label="项目与任务">
+            <!-- 项目任务组：在各自区域实现内容 -->
+            <section class="dashboard-slot" id="my-project" aria-label="我的项目" data-placeholder="我的项目"></section>
+            <section class="dashboard-slot" id="next-task" aria-label="下一步任务" data-placeholder="下一步任务"></section>
+            <section class="dashboard-slot" id="feedback" aria-label="实践反馈" data-placeholder="实践反馈"></section>
+          </div>
+
+          <!-- 推荐项目组：只在此区域实现推荐项目 -->
+          <section class="recommendations-slot" id="recommendations" aria-label="推荐项目" data-placeholder="推荐项目区域"></section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
