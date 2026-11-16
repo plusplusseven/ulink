@@ -230,3 +230,42 @@
   background: var(--color-primary);
   color: #fff;
 }
+
+/* ============ 交互与可访问性增强 ============ */
+#my-project .proj-card,
+#next-task .task-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#my-project .proj-card:hover,
+#next-task .task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgb(48 34 97 / 12%);
+}
+
+#my-project .proj-item__progress-fill {
+  animation: proj-progress-grow 0.9s ease-out both;
+  transform-origin: left center;
+}
+
+@keyframes proj-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+#my-project .proj-btn:focus-visible,
+#next-task .task-btn:focus-visible,
+#my-project .proj-card__link:focus-visible,
+#next-task .task-card__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #my-project .proj-card,
+  #next-task .task-card,
+  #my-project .proj-item__progress-fill {
+    transition: none;
+    animation: none;
+  }
+}
