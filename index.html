@@ -44,8 +44,72 @@
 
           <div class="dashboard-grid" aria-label="项目与任务">
             <!-- 项目任务组：在各自区域实现内容 -->
-            <section class="dashboard-slot" id="my-project" aria-label="我的项目" data-placeholder="我的项目"></section>
-            <section class="dashboard-slot" id="next-task" aria-label="下一步任务" data-placeholder="下一步任务"></section>
+            <section class="dashboard-slot" id="my-project" aria-label="我的项目" data-placeholder="我的项目">
+              <article class="proj-card">
+                <div class="proj-card__head">
+                  <div class="proj-card__title">
+                    <span class="proj-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                        <path d="M3 10h18" />
+                      </svg>
+                    </span>
+                    <h3>我的项目</h3>
+                  </div>
+                  <a class="proj-card__link" href="#recommendations">查看全部 <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="proj-item">
+                  <div class="proj-item__cover" role="img" aria-label="校园活动智能推荐系统项目封面">
+                    <span class="proj-item__cover-icon" aria-hidden="true">💻</span>
+                  </div>
+                  <h4 class="proj-item__name">校园活动智能推荐系统</h4>
+                  <div class="proj-item__status">
+                    <span class="proj-item__state">进行中</span>
+                    <span class="proj-item__percent">60%</span>
+                  </div>
+                  <div class="proj-item__progress" role="progressbar" aria-label="项目进度" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                    <span class="proj-item__progress-fill" style="width: 60%"></span>
+                  </div>
+                  <p class="proj-item__role">
+                    <span class="proj-item__role-icon" aria-hidden="true">👤</span> 我负责：需求分析
+                  </p>
+                </div>
+
+                <div class="proj-card__foot">
+                  <a class="proj-btn proj-btn--primary" href="#next-task">继续任务 <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </section>
+
+            <section class="dashboard-slot" id="next-task" aria-label="下一步任务" data-placeholder="下一步任务">
+              <article class="task-card">
+                <div class="task-card__head">
+                  <div class="task-card__title">
+                    <span class="task-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8 12.5 2.6 2.6L16 9.7" />
+                      </svg>
+                    </span>
+                    <h3>下一步任务</h3>
+                  </div>
+                  <a class="task-card__link" href="#">查看详情 <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="task-card__body">
+                  <span class="task-card__deadline">
+                    <span aria-hidden="true">📅</span> 11月20日 截止
+                  </span>
+                  <h4 class="task-card__name">完善项目的数据库设计</h4>
+                  <p class="task-card__desc">完成数据库表结构与基本接口设计</p>
+                </div>
+
+                <div class="task-card__foot">
+                  <a class="task-btn" href="#">查看任务详情 <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </section>
             <section class="dashboard-slot" id="feedback" aria-label="实践反馈" data-placeholder="实践反馈">
 <!-- 反馈卡片开始 -->
     <div class="feedback-card">
