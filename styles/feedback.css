@@ -1,0 +1,121 @@
+/* 外层容器限制，确保安全 */
+#feedback.feedback-section {
+    width: 100%;
+    height: 100%;
+}
+
+/* 基础卡片容器 */
+#feedback .feedback-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(149, 117, 205, 0.08); 
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 卡片头部 */
+#feedback .feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+#feedback .feedback-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#feedback .feedback-icon {
+    width: 20px;
+    height: 20px;
+    color: #7B61FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#feedback .feedback-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 0;
+}
+
+#feedback .feedback-link {
+    font-size: 13px;
+    color: #7B61FF;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.2s;
+}
+
+#feedback .feedback-link:hover {
+    opacity: 0.8;
+}
+
+/* 卡片主体 */
+#feedback .feedback-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex: 1; 
+    margin-bottom: 24px;
+}
+
+#feedback .feedback-illustration {
+    width: 100px;
+    height: 100px;
+    background-color: #F5F3FF;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px; /* 如果里面放表情符号，稍微放大一点 */
+}
+
+#feedback .feedback-desc {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 220px;
+}
+
+/* 底部操作按钮 */
+#feedback .feedback-action {
+    display: flex;
+    justify-content: center;
+    margin-top: auto; 
+}
+
+#feedback .btn-feedback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 24px;
+    border: 1px solid #7B61FF;
+    background-color: #ffffff;
+    color: #7B61FF;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#feedback .btn-feedback:hover {
+    background-color: #7B61FF;
+    color: #ffffff;
+}

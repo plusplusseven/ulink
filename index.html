@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -263,4 +264,151 @@
     </main>
 
 </body>
+</html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7047eb" />
+    <title>ULink｜项目实践与成长</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/navigation.css" />
+    <link rel="stylesheet" href="styles/hero.css" />
+    <link rel="stylesheet" href="styles/project.css" />
+    <link rel="stylesheet" href="styles/feedback.css" />
+    <link rel="stylesheet" href="styles/recommendations.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- 导航组：只在此区域实现侧边导航 -->
+      <aside class="sidebar" id="sidebar" aria-label="主导航" data-placeholder="侧边导航区域"></aside>
+
+      <div class="app-content">
+        <!-- 导航组：只在此区域实现顶部栏 -->
+        <header class="topbar" id="topbar" data-placeholder="顶部栏区域"></header>
+
+        <main class="page-content" id="home">
+          <!-- 欢迎区由 feature/hero 负责人实现 -->
+          <section class="hero-slot" id="welcome" aria-label="欢迎区域">
+            <div class="hero-copy">
+              <p class="hero-kicker">ULink · 项目实践</p>
+              <h1>你好，欢迎来到 ULink！</h1>
+              <p class="hero-subtitle">在项目实践中，发现潜能，遇见更好的自己。</p>
+              <a class="hero-button" href="#recommendations">去找项目 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-laptop">
+                <div class="hero-screen">
+                  <span class="hero-mark">U</span>
+                  <span class="hero-screen-caption">ULink 项目协作</span>
+                </div>
+                <div class="hero-base"></div>
+              </div>
+              <span class="hero-tag">探索 · 实践 · 成长</span>
+            </div>
+          </section>
+
+          <div class="dashboard-grid" aria-label="项目与任务">
+            <!-- 项目任务组：在各自区域实现内容 -->
+            <section class="dashboard-slot" id="my-project" aria-label="我的项目" data-placeholder="我的项目">
+              <article class="proj-card">
+                <div class="proj-card__head">
+                  <div class="proj-card__title">
+                    <span class="proj-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                        <path d="M3 10h18" />
+                      </svg>
+                    </span>
+                    <h3>我的项目</h3>
+                  </div>
+                  <a class="proj-card__link" href="#recommendations">查看全部 <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="proj-item">
+                  <div class="proj-item__cover" role="img" aria-label="校园活动智能推荐系统项目封面">
+                    <span class="proj-item__cover-icon" aria-hidden="true">💻</span>
+                  </div>
+                  <h4 class="proj-item__name">校园活动智能推荐系统</h4>
+                  <div class="proj-item__status">
+                    <span class="proj-item__state">进行中</span>
+                    <span class="proj-item__percent">60%</span>
+                  </div>
+                  <div class="proj-item__progress" role="progressbar" aria-label="项目进度" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                    <span class="proj-item__progress-fill" style="width: 60%"></span>
+                  </div>
+                  <p class="proj-item__role">
+                    <span class="proj-item__role-icon" aria-hidden="true">👤</span> 我负责：需求分析
+                  </p>
+                </div>
+
+                <div class="proj-card__foot">
+                  <a class="proj-btn proj-btn--primary" href="#next-task">继续任务 <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </section>
+
+            <section class="dashboard-slot" id="next-task" aria-label="下一步任务" data-placeholder="下一步任务">
+              <article class="task-card">
+                <div class="task-card__head">
+                  <div class="task-card__title">
+                    <span class="task-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8 12.5 2.6 2.6L16 9.7" />
+                      </svg>
+                    </span>
+                    <h3>下一步任务</h3>
+                  </div>
+                  <a class="task-card__link" href="#">查看详情 <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="task-card__body">
+                  <span class="task-card__deadline">
+                    <span aria-hidden="true">📅</span> 11月20日 截止
+                  </span>
+                  <h4 class="task-card__name">完善项目的数据库设计</h4>
+                  <p class="task-card__desc">完成数据库表结构与基本接口设计</p>
+                </div>
+
+                <div class="task-card__foot">
+                  <a class="task-btn" href="#">查看任务详情 <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </section>
+            <section class="dashboard-slot" id="feedback" aria-label="实践反馈" data-placeholder="实践反馈">
+<!-- 反馈卡片开始 -->
+    <div class="feedback-card">
+        <div class="feedback-header">
+            <div class="feedback-title-group">
+                <span class="feedback-icon">📊</span> 
+                <h3 class="feedback-title">实践反馈</h3>
+            </div>
+            <a href="#" class="feedback-link">查看全部 &rarr;</a>
+        </div>
+
+        <div class="feedback-body">
+            <div class="feedback-illustration">
+                📝
+            </div>
+            <p class="feedback-desc">
+                完成任务后，记得来提交实践反馈<br>记录你的成长吧！
+            </p>
+        </div>
+
+        <div class="feedback-action">
+            <button class="btn-feedback">去反馈 &rarr;</button>
+        </div>
+    </div>
+<!-- 反馈卡片结束 -->
+</section>
+          </div>
+
+          <!-- 推荐项目组：只在此区域实现推荐项目 -->
+          <section class="recommendations-slot" id="recommendations" aria-label="推荐项目" data-placeholder="推荐项目区域"></section>
+        </main>
+      </div>
+    </div>
+  </body>
 </html>
