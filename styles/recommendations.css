@@ -1,1 +1,190 @@
 /* 推荐项目负责人：推荐区域与项目卡片样式写在此文件。 */
+
+/* ============ 头部：标题 + 探索更多 ============ */
+#recommendations .reco-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#recommendations .reco-head__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#recommendations .reco-head__flame {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#recommendations .reco-head__title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+#recommendations .reco-head__more {
+  font-size: 12px;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+#recommendations .reco-head__more:hover {
+  opacity: 0.75;
+}
+
+/* ============ 三列卡片网格 ============ */
+#recommendations .reco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#recommendations .reco-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#recommendations .reco-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* 封面：用渐变模拟设计图配图 */
+#recommendations .reco-card__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+  overflow: hidden;
+}
+
+#recommendations .reco-card__cover--ai {
+  background: radial-gradient(circle at 70% 40%, #3f5fd8 0%, #1b2a6b 60%, #101b46 100%);
+}
+
+#recommendations .reco-card__cover--plan {
+  background: linear-gradient(120deg, #e7d9c6 0%, #d9c3a5 50%, #c9d6e3 100%);
+}
+
+#recommendations .reco-card__cover--public {
+  background: linear-gradient(135deg, #cfe8d6 0%, #9dccae 55%, #d8efd9 100%);
+}
+
+#recommendations .reco-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+#recommendations .reco-card__cover-mark {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgb(255 255 255 / 92%);
+  text-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+}
+
+/* 卡片正文 */
+#recommendations .reco-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 14px 12px;
+}
+
+#recommendations .reco-card__name {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+#recommendations .reco-card__desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+#recommendations .reco-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+#recommendations .reco-card__members {
+  font-size: 11px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+#recommendations .reco-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+#recommendations .reco-card__btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1080px) {
+  #recommendations .reco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #recommendations .reco-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============ 可访问性 ============ */
+#recommendations .reco-head__more:focus-visible,
+#recommendations .reco-card__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recommendations .reco-card,
+  #recommendations .reco-head__more,
+  #recommendations .reco-card__btn {
+    transition: none;
+  }
+}
