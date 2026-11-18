@@ -1,0 +1,95 @@
+/* Shared finishing layer: keep all dashboard modules on one surface system. */
+:root {
+  --panel-border: #e9e3f4;
+  --panel-radius: 18px;
+  --panel-bg: #fff;
+}
+.dashboard-slot,
+.recommendations-slot,
+.feature-page {
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--panel-bg);
+  box-shadow: none;
+}
+.dashboard-slot { padding: 22px; }
+#my-project .proj-card,
+#next-task .task-card,
+#feedback .feedback-card {
+  min-height: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#feedback .feedback-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+#feedback .feedback-header { margin-bottom: 16px; }
+#feedback .feedback-body { margin-bottom: 14px; }
+#feedback .feedback-illustration {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 12px;
+  border: 1px solid #ebe5f6;
+  border-radius: 16px;
+  background: #f7f4ff;
+}
+#feedback .feedback-action { margin-top: auto; }
+#feedback .btn-feedback,
+#next-task .task-btn {
+  min-height: 42px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+#feedback .btn-feedback { background: #fff; }
+.recommendations-slot { padding: 22px; }
+.demo-stats article { border-color: var(--panel-border); border-radius: 16px; box-shadow: none; }
+.feature-page { margin-top: 20px; }
+@media (max-width: 700px) {
+  .dashboard-slot { padding: 18px; }
+  .recommendations-slot { padding: 18px; }
+}
+
+/* Keep glyphs clean: no translucent icon tiles. */
+.logo i { width:auto; height:auto; border-radius:0; background:transparent; }
+#my-project .proj-item__cover-icon,
+#recommendations .reco-card__cover-mark,
+.outline-project__icon,
+#recommendations .reco-head__flame,
+#feedback .feedback-icon {
+  width:auto;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#my-project .proj-item__cover-icon { color:#6045bd; font-size:34px; }
+#recommendations .reco-card__cover-mark { color:#fff; font-size:34px; text-shadow:0 2px 8px rgb(22 18 48 / 18%); }
+.outline-project__icon { display:inline-grid; width:32px; height:32px; place-items:center; color:#7658d1; font-size:22px; }
+#recommendations .reco-head__flame { display:inline-grid; color:#d98755; font-size:17px; }
+#feedback .feedback-icon { display:inline-grid; color:#7658d1; font-size:16px; }
+#feedback .feedback-illustration {
+  width:auto;
+  height:auto;
+  min-height:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#7455cc;
+  font-size:38px;
+}
+#feedback:hover .feedback-illustration { transform:translateY(-2px); }
+#my-project .proj-card,
+#next-task .task-card,
+#my-project .proj-card:hover,
+#next-task .task-card:hover { box-shadow:none; }
+#my-project .proj-card,
+#next-task .task-card { transition:transform .32s cubic-bezier(.2,.7,.25,1); }

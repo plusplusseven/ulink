@@ -5,27 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#7047eb" />
     <title>ULink｜项目实践与成长</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/navigation.css" />
     <link rel="stylesheet" href="styles/hero.css" />
     <link rel="stylesheet" href="styles/project.css" />
     <link rel="stylesheet" href="styles/feedback.css" />
     <link rel="stylesheet" href="styles/recommendations.css" />
+    <link rel="stylesheet" href="styles/ui-unify.css" />
   </head>
   <body>
     <div class="app-shell">
       <!-- 导航组：只在此区域实现侧边导航 -->
       <aside class="sidebar" id="sidebar" aria-label="主导航">
         <div>
-          <a class="logo" href="#home"><i class="fa-brands fa-uikit" aria-hidden="true"></i> ULink</a>
+          <a class="logo" href="#home"><i class="fa-solid fa-link" aria-hidden="true"></i> ULink</a>
           <ul class="nav-menu">
-            <li class="nav-item active"><i class="fa-solid fa-house" aria-hidden="true"></i> 首页</li>
-            <li class="nav-item"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> 项目广场</li>
-            <li class="nav-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 成长地图</li>
-            <li class="nav-item"><i class="fa-solid fa-bell" aria-hidden="true"></i> 消息通知</li>
+            <li><a class="nav-item active" href="#home"><i class="fa-solid fa-house" aria-hidden="true"></i> 首页</a></li>
+            <li><a class="nav-item" href="#project-square"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> 项目广场</a></li>
+            <li><a class="nav-item" href="#growth-map"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 成长地图</a></li>
+            <li><a class="nav-item" href="#notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i> 消息通知</a></li>
           </ul>
         </div>
-        <div class="sidebar-footer"><i class="fa-solid fa-star star-icon" aria-hidden="true"></i>与更好的自己<br />在 ULink 相遇 ✨</div>
+        <div class="sidebar-footer"><i class="fa-solid fa-star star-icon" aria-hidden="true"></i>与更好的自己<br />在 ULink 相遇 <i class="fa-solid fa-sparkles footer-sparkle" aria-hidden="true"></i></div>
       </aside>
 
       <div class="app-content">
@@ -35,7 +37,7 @@
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <input type="search" aria-label="搜索项目、技能或标签" placeholder="搜索项目 / 技能 / 标签…" />
           </label>
-          <div class="notification" aria-label="消息通知"><i class="fa-regular fa-bell header-icon" aria-hidden="true"></i></div>
+          <button class="notification" type="button" aria-label="消息通知"><i class="fa-regular fa-bell header-icon" aria-hidden="true"></i></button>
           <button class="profile-button" type="button" aria-label="用户菜单">
             <span class="user-avatar-css" role="img" aria-label="用户头像"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M7 35c.8-8 5.8-12 13-12s12.2 4 13 12"/></svg></span>
             <i class="fa-solid fa-chevron-down profile-chevron" aria-hidden="true"></i>
@@ -63,6 +65,12 @@
             </div>
           </section>
 
+          <section class="demo-stats" aria-label="成长数据">
+            <article><span>参与项目</span><strong id="stat-projects">2</strong><small>持续实践中</small></article>
+            <article><span>累计实践</span><strong id="stat-hours">12<span> 小时</span></strong><small>本学期成长记录</small></article>
+            <article><span>已完成任务</span><strong id="stat-tasks">8</strong><small>保持前进的节奏</small></article>
+          </section>
+
           <div class="dashboard-grid" aria-label="项目与任务">
             <!-- 项目任务组：在各自区域实现内容 -->
             <section class="dashboard-slot" id="my-project" aria-label="我的项目" data-placeholder="我的项目">
@@ -82,7 +90,7 @@
 
                 <div class="proj-item">
                   <div class="proj-item__cover" role="img" aria-label="校园活动智能推荐系统项目封面">
-                    <span class="proj-item__cover-icon" aria-hidden="true">💻</span>
+                    <span class="proj-item__cover-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
                   </div>
                   <h4 class="proj-item__name">校园活动智能推荐系统</h4>
                   <div class="proj-item__status">
@@ -93,9 +101,10 @@
                     <span class="proj-item__progress-fill" style="width: 60%"></span>
                   </div>
                   <p class="proj-item__role">
-                    <span class="proj-item__role-icon" aria-hidden="true">👤</span> 我负责：需求分析
+                    <span class="proj-item__role-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span> 我负责：需求分析
                   </p>
                 </div>
+                <div class="joined-projects" id="joined-projects" aria-live="polite"></div>
 
                 <div class="proj-card__foot">
                   <a class="proj-btn proj-btn--primary" href="#next-task">继续任务 <span aria-hidden="true">→</span></a>
@@ -115,19 +124,19 @@
                     </span>
                     <h3>下一步任务</h3>
                   </div>
-                  <a class="task-card__link" href="#">查看详情 <span aria-hidden="true">→</span></a>
+                  <a class="task-card__link" href="#next-task">查看详情 <span aria-hidden="true">→</span></a>
                 </div>
 
                 <div class="task-card__body">
-                  <span class="task-card__deadline">
-                    <span aria-hidden="true">📅</span> 11月20日 截止
+                  <span class="task-card__deadline" id="task-deadline">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i> 11月20日 截止
                   </span>
-                  <h4 class="task-card__name">完善项目的数据库设计</h4>
-                  <p class="task-card__desc">完成数据库表结构与基本接口设计</p>
+                  <h4 class="task-card__name" id="task-name">完善项目的数据库设计</h4>
+                  <p class="task-card__desc" id="task-desc">完成数据库表结构与基本接口设计</p>
                 </div>
 
                 <div class="task-card__foot">
-                  <a class="task-btn" href="#">查看任务详情 <span aria-hidden="true">→</span></a>
+                  <button class="task-btn" id="complete-task" type="button">标记任务完成 <span aria-hidden="true">✓</span></button>
                 </div>
               </article>
             </section>
@@ -136,15 +145,15 @@
     <div class="feedback-card">
         <div class="feedback-header">
             <div class="feedback-title-group">
-                <span class="feedback-icon">📊</span> 
+                <span class="feedback-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
                 <h3 class="feedback-title">实践反馈</h3>
             </div>
-            <a href="#" class="feedback-link">查看全部 &rarr;</a>
+            <a href="#feedback" class="feedback-link">查看全部 &rarr;</a>
         </div>
 
         <div class="feedback-body">
             <div class="feedback-illustration">
-                📝
+                <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
             </div>
             <p class="feedback-desc">
                 完成任务后，记得来提交实践反馈<br>记录你的成长吧！
@@ -163,14 +172,14 @@
           <section class="recommendations-slot" id="recommendations" aria-label="推荐项目" data-placeholder="推荐项目区域">
             <div class="reco-head">
               <div class="reco-head__title">
-                <span class="reco-head__flame" aria-hidden="true">🔥</span>
+                <span class="reco-head__flame" aria-hidden="true"><i class="fa-solid fa-fire"></i></span>
                 <h2>推荐项目</h2>
               </div>
               <a class="reco-head__more" href="#">探索更多 <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="reco-grid">
-              <article class="reco-card">
+              <article class="reco-card" data-project>
                 <div class="reco-card__cover reco-card__cover--ai" role="img" aria-label="基于大模型的学习助手项目封面">
                   <span class="reco-card__badge">技术 · AI</span>
                   <span class="reco-card__cover-mark" aria-hidden="true">AI</span>
@@ -179,45 +188,78 @@
                   <h3 class="reco-card__name">基于大模型的学习助手</h3>
                   <p class="reco-card__desc">用 AI 让学习更高效，快来一起探索吧！</p>
                   <div class="reco-card__foot">
-                    <span class="reco-card__members"><span aria-hidden="true">👥</span> 8 人参与</span>
+                    <span class="reco-card__members"><i class="fa-solid fa-users" aria-hidden="true"></i> 8 人参与</span>
                     <a class="reco-card__btn" href="#">加入项目 <span aria-hidden="true">→</span></a>
                   </div>
                 </div>
               </article>
 
-              <article class="reco-card">
+              <article class="reco-card" data-project>
                 <div class="reco-card__cover reco-card__cover--plan" role="img" aria-label="校园活动策划方案设计项目封面">
                   <span class="reco-card__badge">策划 · 产品</span>
-                  <span class="reco-card__cover-mark" aria-hidden="true">📋</span>
+                  <span class="reco-card__cover-mark" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
                 </div>
                 <div class="reco-card__body">
                   <h3 class="reco-card__name">校园活动策划方案设计</h3>
                   <p class="reco-card__desc">策划一场有影响力的校园活动</p>
                   <div class="reco-card__foot">
-                    <span class="reco-card__members"><span aria-hidden="true">👥</span> 12 人参与</span>
+                    <span class="reco-card__members"><i class="fa-solid fa-users" aria-hidden="true"></i> 12 人参与</span>
                     <a class="reco-card__btn" href="#">加入项目 <span aria-hidden="true">→</span></a>
                   </div>
                 </div>
               </article>
 
-              <article class="reco-card">
+              <article class="reco-card" data-project>
                 <div class="reco-card__cover reco-card__cover--public" role="img" aria-label="公益活动影响力分析项目封面">
                   <span class="reco-card__badge">公益 · 社会</span>
-                  <span class="reco-card__cover-mark" aria-hidden="true">🌱</span>
+                  <span class="reco-card__cover-mark" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
                 </div>
                 <div class="reco-card__body">
                   <h3 class="reco-card__name">公益活动影响力分析</h3>
                   <p class="reco-card__desc">用数据传递公益的力量</p>
                   <div class="reco-card__foot">
-                    <span class="reco-card__members"><span aria-hidden="true">👥</span> 15 人参与</span>
+                    <span class="reco-card__members"><i class="fa-solid fa-users" aria-hidden="true"></i> 15 人参与</span>
                     <a class="reco-card__btn" href="#">加入项目 <span aria-hidden="true">→</span></a>
                   </div>
                 </div>
               </article>
             </div>
           </section>
+
+          <section class="feature-page" id="project-square" aria-labelledby="project-square-title">
+            <header class="feature-page__head"><div><p class="feature-eyebrow">ULink · PROJECTS</p><h2 id="project-square-title">项目广场</h2><p>发现感兴趣的实践机会，和伙伴一起把想法变成成果。</p></div><button class="feature-filter" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> 全部项目</button></header>
+            <div class="feature-toolbar"><span>为你精选的实践项目</span><span class="feature-count">共 12 个项目</span></div>
+            <div class="outline-project-grid">
+              <article class="outline-project"><span class="outline-project__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="outline-project__tag">技术 · AI</span><h3>智能学习助手</h3><p>探索人工智能在个性化学习中的应用。</p><footer><span><i class="fa-solid fa-users" aria-hidden="true"></i> 8 位成员</span><span>招募中</span></footer></article>
+              <article class="outline-project"><span class="outline-project__icon"><i class="fa-solid fa-calendar-days"></i></span><span class="outline-project__tag">产品 · 校园</span><h3>校园活动策划</h3><p>从创意到落地，策划一场有影响力的活动。</p><footer><span><i class="fa-solid fa-users" aria-hidden="true"></i> 12 位成员</span><span>招募中</span></footer></article>
+              <article class="outline-project"><span class="outline-project__icon"><i class="fa-solid fa-seedling"></i></span><span class="outline-project__tag">公益 · 数据</span><h3>公益影响力分析</h3><p>用数据观察公益行动带来的真实变化。</p><footer><span><i class="fa-solid fa-users" aria-hidden="true"></i> 6 位成员</span><span>即将开始</span></footer></article>
+            </div>
+          </section>
+
+          <section class="feature-page" id="growth-map" aria-labelledby="growth-map-title">
+            <header class="feature-page__head"><div><p class="feature-eyebrow">ULink · YOUR JOURNEY</p><h2 id="growth-map-title">成长地图</h2><p>回顾实践历程，看看每一步积累下来的能力与经验。</p></div><span class="growth-level"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> 持续成长中</span></header>
+            <div class="growth-overview"><article><span>参与项目</span><strong id="growth-projects">2</strong><small>从实践中探索方向</small></article><article><span>实践时长</span><strong><span id="growth-hours">12</span> <small>小时</small></strong><small>每一次投入都算数</small></article><article><span>完成任务</span><strong id="growth-tasks">8</strong><small>稳步积累项目经验</small></article></div>
+            <div class="growth-content"><article class="growth-skills"><h3>能力成长</h3><p>项目实践中逐渐点亮的技能</p><div class="skill-row"><span>需求分析</span><div><i style="width:72%"></i></div><b>72%</b></div><div class="skill-row"><span>团队协作</span><div><i style="width:64%"></i></div><b>64%</b></div><div class="skill-row"><span>数据思维</span><div><i style="width:48%"></i></div><b>48%</b></div></article><article class="growth-timeline"><h3>最近实践</h3><div class="timeline-entry"><i></i><div><strong>完成需求分析</strong><span>校园活动智能推荐系统 · 11月</span></div></div><div class="timeline-entry"><i></i><div><strong>加入校园活动策划</strong><span>项目实践 · 10月</span></div></div><div class="timeline-entry"><i></i><div><strong>完成团队协作训练</strong><span>能力积累 · 10月</span></div></div></article></div>
+          </section>
+
+          <section class="feature-page" id="notifications" aria-labelledby="notifications-title">
+            <header class="feature-page__head"><div><p class="feature-eyebrow">ULink · UPDATES</p><h2 id="notifications-title">消息通知</h2><p>查看项目动态、任务提醒与实践反馈。</p></div><button class="feature-filter" type="button" id="read-notifications">全部标为已读</button></header>
+            <div class="notification-list"><article class="notice-item is-unread"><span class="notice-icon notice-icon--task"><i class="fa-regular fa-circle-check"></i></span><div><strong>任务即将截止</strong><p>“完善项目的数据库设计”将于 11月20日 截止</p><small>今天 · 09:30</small></div><i class="notice-dot"></i></article><article class="notice-item is-unread"><span class="notice-icon notice-icon--project"><i class="fa-solid fa-user-plus"></i></span><div><strong>项目邀请</strong><p>你已受邀参与“校园活动策划方案设计”</p><small>昨天 · 16:45</small></div><i class="notice-dot"></i></article><article class="notice-item"><span class="notice-icon notice-icon--feedback"><i class="fa-regular fa-message"></i></span><div><strong>实践反馈已记录</strong><p>你的阶段性成长记录已保存，可以继续补充实践收获。</p><small>11月12日 · 14:10</small></div></article></div>
+          </section>
         </main>
       </div>
     </div>
+    <dialog class="feedback-dialog" id="feedback-dialog">
+      <form id="feedback-form">
+        <button class="dialog-close" type="button" aria-label="关闭">×</button>
+        <h2>提交实践反馈</h2>
+        <label>实践内容<textarea name="content" required minlength="5" placeholder="分享你完成的工作与收获…"></textarea></label>
+        <label>自我评分<select name="rating"><option>优秀</option><option>良好</option><option>继续努力</option></select></label>
+        <button class="feedback-submit" type="submit">提交反馈</button>
+        <section class="feedback-history"><h3>我的反馈记录</h3><div id="feedback-history-list"></div></section>
+      </form>
+    </dialog>
+    <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
   </body>
 </html>

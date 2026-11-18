@@ -194,7 +194,6 @@
 
 
 /* Restored navigation markup from the nav feature commit, adapted to app-shell. */
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
 .logo { display:flex; align-items:center; gap:10px; margin:24px 0 40px; padding:0 12px; color:#5b3df5; font-size:22px; font-weight:900; text-decoration:none; }
 .logo i { color:#7c5cff; font-size:26px; }
 .nav-menu { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
