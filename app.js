@@ -123,5 +123,6 @@
     notify(state.taskDone ? '数据库设计任务已完成' : '继续完成数据库设计任务吧');
   });
 
+  window.ULink = { state, save, render, notify };
   render();
 })();
